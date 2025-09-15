@@ -1,3 +1,3 @@
 ## TO-DO
 
-Nada, all done.
+* Maybe, not send empty text with `NOTIFY`?
