@@ -70,10 +70,6 @@ class PgListenerExt extends PgListener {
      */
     listenAndObserve(channels: string[], options?: IListenObserveOptions): Observable<IListenMessage> {
         const s = new Subject<IListenMessage>();
-        const errStop = (err: any) => {
-            s.error(err);
-            s.complete();
-        }
         let result: IListenResult | undefined;
         this.listen(channels, {
             onMessage(msg) {
@@ -84,17 +80,16 @@ class PgListenerExt extends PgListener {
             },
             onDisconnected(err, ctx) {
                 options?.onDisconnected?.(err, ctx);
-                s.error(err);
             },
             onFailedReconnect(err) {
                 options?.onFailedReconnect?.(err);
-                errStop(err);
+                s.error(err);
             }
         })
             .then(r => {
                 result = r;
             })
-            .catch(errStop);
+            .catch(err => s.error(err));
         return s.pipe(finalize(() => {
             result?.cancel(!!options?.unlisten).catch(err => {
                 options?.onCancelError?.(err);
