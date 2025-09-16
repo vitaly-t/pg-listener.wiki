@@ -16,6 +16,11 @@ await ls.listen(['channel_1', 'channel_2'], {
 
 ## RXJS Observables
 
+Below is a complete solution for handling `LISTEN` notifications with RXJS observable.
+
+We add class `PgListenerExt` that extends `PgListenerExt` with method `listenAndObserve`, which returns an `Observable`,
+while correctly handling all aspects of error-handling and un-subscribe logic, i.e. it will automatically call `cancel`
+when no more subscribers left.
 
 ```ts
 import {finalize, Observable, Subject} from 'rxjs';
@@ -70,7 +75,7 @@ class PgListenerExt extends PgListener {
             s.complete();
         }
         let result: IListenResult | undefined;
-        ls.listen(channels, {
+        this.listen(channels, {
             onMessage(msg) {
                 s.next(msg);
             },
@@ -91,7 +96,7 @@ class PgListenerExt extends PgListener {
             })
             .catch(errStop);
         return s.pipe(finalize(() => {
-            result?.cancel(options?.unlisten).catch(err => {
+            result?.cancel(!!options?.unlisten).catch(err => {
                 options?.onCancelError?.(err);
             });
         }));
