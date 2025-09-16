@@ -124,3 +124,20 @@ const sub = obs.subscribe(msg => {
     sub.unsubscribe(); // unsubscribe after 1 message
 });
 ```
+
+The example below will send a notification just as it is connected, receive it unsubscribe at once:
+
+```ts
+const ls = new PgListenerExt({pgp, db});
+
+const events = ls.listenAndObserve(['channel_1'], {
+    onResult: async r => {
+        await r.notify(['channel_1'], 'Hello World!');
+    }
+});
+
+const sub = events.subscribe(msg => {
+    console.log(msg);
+    sub.unsubscribe();
+});
+```
