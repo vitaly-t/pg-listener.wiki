@@ -1,4 +1,4 @@
-Most simplistic example of using the library
+Most simplistic example of using the library:
 
 ```ts
 import {PgListener} from 'pg-listener';
