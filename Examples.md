@@ -36,6 +36,10 @@ interface IListenObserveOptions {
      */
     unlisten?: Boolean;
     /**
+     * Callback for the `result` of the listening process.
+     */
+    onResult?: (result: IListenResult) => void;
+    /**
      * Callback for connection events, same as for `PgListener.listen()`.
      */
     onConnected?: (con: IConnected<{}, any>, count: number) => void;
@@ -63,9 +67,6 @@ class PgListenerExt extends PgListener {
      *
      * It also manages connection and disconnection events and provides optional hooks for handling those.
      *
-     * LIMITATION:
-     * This method is for listening only, i.e. it does not expose "result", so you cannot send notifications.
-     *
      * @param {string[]} channels - An array of channel names to listen to.
      * @param {IListenObserveOptions} [options] - Configuration options.
      *
@@ -90,6 +91,7 @@ class PgListenerExt extends PgListener {
             }
         })
             .then(r => {
+                options?.onResult?.(r);
                 result = r;
             })
             .catch(err => s.error(err));
@@ -101,6 +103,7 @@ class PgListenerExt extends PgListener {
     }
 }
 ```
+
 Note that above we do not call `s.error(err)` inside `onDisconnected`, because an observable stops after an error, while we are still trying to reconnect, which we do not want, i.e. we let the observable continue emitting after the connection is restored.
 
 In a usage example below, we unsubscribe after just 1 message, to show that `cancel` is invoked just as we unsubscribe,
