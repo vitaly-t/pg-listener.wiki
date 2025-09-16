@@ -131,7 +131,7 @@ The example below will send a notification just as it is connected, receive it a
 const ls = new PgListenerExt({pgp, db});
 
 const events = ls.listenAndObserve(['channel_1'], {
-    onResult: async r => {
+    async onResult(r) {
         await r.notify(['channel_1'], 'Hello World!');
     }
 });
