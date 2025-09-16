@@ -141,3 +141,14 @@ const sub = events.subscribe(msg => {
     sub.unsubscribe();
 });
 ```
+
+Output:
+
+```js
+{
+  channel: 'channel_1',
+  length: 31,
+  payload: 'Hello World!',
+  processId: 13680
+}
+```
