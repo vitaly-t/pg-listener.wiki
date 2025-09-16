@@ -96,8 +96,13 @@ class PgListenerExt extends PgListener {
             })
             .catch(err => s.error(err));
         return s.pipe(finalize(() => {
-            result?.cancel(!!options?.unlisten).catch(err => {
-                options?.onCancelError?.(err);
+            // zero-timeout is necessary when "unsubscribe" is called from inside "subscribe",
+            // or else the connection may close while a notification is still resolving,
+            // which will result in error: Querying against a released or lost connection.
+            setTimeout(() => {
+                result?.cancel(!!options?.unlisten).catch(err => {
+                    options?.onCancelError?.(err);
+                });
             });
         }));
     }
@@ -118,3 +123,4 @@ const sub = obs.subscribe(msg => {
     console.log(msg);
     sub.unsubscribe(); // unsubscribe after 1 message
 });
+```
