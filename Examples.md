@@ -145,10 +145,10 @@ const sub = events.subscribe(msg => {
 Output:
 
 ```js
-{
+RECEIVED: {
   channel: 'channel_1',
   length: 31,
   payload: 'Hello World!',
-  processId: 13680
+  processId: 13572
 }
 ```
