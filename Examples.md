@@ -1,4 +1,6 @@
-Most simplistic example of using the library:
+## Simple Example
+
+Below is the most simplistic example of using the library:
 
 ```ts
 import {PgListener} from 'pg-listener';
@@ -12,34 +14,87 @@ await ls.listen(['channel_1', 'channel_2'], {
 });
 ```
 
-Creating a listening observable with RxJs:
+## RXJS Observables
+
 
 ```ts
-import {Observable, Subject} from 'rxjs';
-import {IListenMessage, PgListener} from 'pg-listener';
+import {finalize, Observable, Subject} from 'rxjs';
+import {IListenMessage, IListenResult, PgListener} from 'pg-listener';
+import {IConnected, ILostContext} from 'pg-promise';
 
-const ls = new PgListener({pgp, db});
+/**
+ * Options for listening and observing events, as used by `PgListenerExt.listenAndObserve()`.
+ */
+interface IListenObserveOptions {
+    /**
+     * If true, unlistens from channels after the first subscription is closed.
+     */
+    unlisten?: Boolean;
+    /**
+     * Callback for connection events, same as for `PgListener.listen()`.
+     */
+    onConnected?: (con: IConnected<{}, any>, count: number) => void;
+    /**
+     * Callback for disconnection events, same as for `PgListener.listen()`.
+     */
+    onDisconnected?: (err: any, ctx: ILostContext) => void;
+    /**
+     * Callback for failed reconnect events, same as for `PgListener.listen()`.
+     */
+    onFailedReconnect?: (err: any) => void;
+    /**
+     * Callback for errors that occur during the cancellation of the listening process.
+     */
+    onCancelError?: (err: any) => void;
+}
 
-function listen(channels: string[]): Observable<IListenMessage> {
-    const s = new Subject<IListenMessage>();
-    ls.listen(channels, {
-        onMessage(msg) {
-            s.next(msg);
-        },
-        onFailedReconnect(err) {
+/**
+ * Extends `PgListener` with a method for observing `LISTEN` notifications.
+ */
+class PgListenerExt extends PgListener {
+
+    /**
+     * Subscribes to the specified channels and returns an observable to listen to incoming notification messages.
+     *
+     * It also manages connection and disconnection events and provides optional hooks for handling those.
+     *
+     * @param {string[]} channels - An array of channel names to listen to.
+     * @param {IListenObserveOptions} [options] - Optional configuration options.
+     *
+     * @return {Observable<IListenMessage>} An observable that emits messages from the subscribed channels.
+     */
+    listenAndObserve(channels: string[], options?: IListenObserveOptions): Observable<IListenMessage> {
+        const s = new Subject<IListenMessage>();
+        const errStop = (err: any) => {
             s.error(err);
             s.complete();
         }
-    })
-        .catch(err => {
-            s.error(err);
-            s.complete();
-        });
-    return s;
+        let result: IListenResult | undefined;
+        ls.listen(channels, {
+            onMessage(msg) {
+                s.next(msg);
+            },
+            onConnected(con, count) {
+                options?.onConnected?.(con, count);
+            },
+            onDisconnected(err, ctx) {
+                options?.onDisconnected?.(err, ctx);
+                s.error(err);
+            },
+            onFailedReconnect(err) {
+                options?.onFailedReconnect?.(err);
+                errStop(err);
+            }
+        })
+            .then(r => {
+                result = r;
+            })
+            .catch(errStop);
+        return s.pipe(finalize(() => {
+            result?.cancel(options?.unlisten).catch(err => {
+                options?.onCancelError?.(err);
+            });
+        }));
+    }
 }
-
-// usage example:
-
-listen(['channel_1', 'channel_2'])
-    .subscribe(msg => console.log(msg));
 ```
