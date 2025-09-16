@@ -98,8 +98,9 @@ class PgListenerExt extends PgListener {
     }
 }
 ```
+Note that above we do not call `s.error(err)` inside `onDisconnected`, because an observable stops after an error, while we are still trying to reconnect, which we do not want, i.e. we want the observable to continue emitting after the connection is restored.
 
-Usage example below unsubscribes after just 1 message, to show that `cancel` is invoked just as we unsubscribe,
+In a usage example below, we unsubscribe after just 1 message, to show that `cancel` is invoked just as we unsubscribe,
 and the process ends without delay, as the connection closes correctly too.
 
 ```ts
