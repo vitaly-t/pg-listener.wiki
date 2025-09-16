@@ -34,7 +34,7 @@ interface IListenObserveOptions {
     /**
      * If true, unlistens from channels after the first subscription is closed.
      */
-    unlisten?: Boolean;
+    unlisten?: boolean;
     /**
      * Callback for the `result` of the listening process.
      */
