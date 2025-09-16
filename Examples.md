@@ -64,7 +64,7 @@ class PgListenerExt extends PgListener {
      * It also manages connection and disconnection events and provides optional hooks for handling those.
      *
      * LIMITATION:
-     * This method is strictly for listening only, i.e. it does not expose "result", so you cannot send notifications.
+     * This method is for listening only, i.e. it does not expose "result", so you cannot send notifications.
      *
      * @param {string[]} channels - An array of channel names to listen to.
      * @param {IListenObserveOptions} [options] - Configuration options.
