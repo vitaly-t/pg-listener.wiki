@@ -125,6 +125,12 @@ const sub = obs.subscribe(msg => {
     console.log(msg);
     sub.unsubscribe(); // unsubscribe after 1 message
 });
+
+// or, you can always split it into one observable per channel:
+const sub1 = obs.pipe(filter(a => a.channel === 'channel_1')).subscribe(msg => {/*channel_1 handler*/});
+const sub2 = obs.pipe(filter(a => a.channel === 'channel_2')).subscribe(msg => {/*channel_2 handler*/});
+// just make sure to unsubscribe from them all, or "cancel" won't be called automatically.
+
 ```
 
 The example below will send a notification just as it is connected, receive it and unsubscribe at once:
