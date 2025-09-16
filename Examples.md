@@ -125,7 +125,7 @@ const sub = obs.subscribe(msg => {
 });
 ```
 
-The example below will send a notification just as it is connected, receive it unsubscribe at once:
+The example below will send a notification just as it is connected, receive it and unsubscribe at once:
 
 ```ts
 const ls = new PgListenerExt({pgp, db});
