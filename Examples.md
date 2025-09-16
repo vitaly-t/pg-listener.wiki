@@ -130,13 +130,13 @@ The example below will send a notification just as it is connected, receive it a
 ```ts
 const ls = new PgListenerExt({pgp, db});
 
-const events = ls.listenAndObserve(['channel_1'], {
+const obs = ls.listenAndObserve(['channel_1'], {
     async onResult(r) {
         await r.notify(['channel_1'], 'Hello World!');
     }
 });
 
-const sub = events.subscribe(msg => {
+const sub = obs.subscribe(msg => {
     console.log('RECEIVED:', msg);
     sub.unsubscribe();
 });
