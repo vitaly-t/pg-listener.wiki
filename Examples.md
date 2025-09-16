@@ -38,6 +38,8 @@ function listen(channels: string[]): Observable<IListenMessage> {
     return s;
 }
 
+// usage example:
+
 listen(['channel_1', 'channel_2'])
     .subscribe(msg => console.log(msg));
 ```
