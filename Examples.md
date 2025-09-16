@@ -64,7 +64,7 @@ class PgListenerExt extends PgListener {
      * It also manages connection and disconnection events and provides optional hooks for handling those.
      *
      * @param {string[]} channels - An array of channel names to listen to.
-     * @param {IListenObserveOptions} [options] - Optional configuration options.
+     * @param {IListenObserveOptions} [options] - Configuration options.
      *
      * @return {Observable<IListenMessage>} An observable that emits messages from the subscribed channels.
      */
