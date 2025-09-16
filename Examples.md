@@ -32,7 +32,7 @@ import {IConnected, ILostContext} from 'pg-promise';
  */
 interface IListenObserveOptions {
     /**
-     * If true, unlistens from channels after the first subscription is closed.
+     * If true, unlistens from all channels once fully un-subscribed.
      */
     unlisten?: boolean;
     /**
@@ -52,7 +52,7 @@ interface IListenObserveOptions {
      */
     onFailedReconnect?: (err: any) => void;
     /**
-     * Callback for errors that occur during the cancellation of the listening process.
+     * Callback for any error caused by `cancel` method.
      */
     onCancelError?: (err: any) => void;
 }
