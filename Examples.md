@@ -137,7 +137,7 @@ const events = ls.listenAndObserve(['channel_1'], {
 });
 
 const sub = events.subscribe(msg => {
-    console.log(msg);
+    console.log('RECEIVED:', msg);
     sub.unsubscribe();
 });
 ```
