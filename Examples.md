@@ -103,3 +103,16 @@ class PgListenerExt extends PgListener {
     }
 }
 ```
+
+Usage example below unsubscribes after just 1 message, to show that `cancel` is invoked just as we unsubscribe,
+and the process ends without delay, as the connection closes correctly too.
+
+```ts
+const ls = new PgListenerExt({pgp, db});
+
+const obs = ls.listenAndObserve(['channel_1', 'channel_2']);
+
+const sub = obs.subscribe(msg => {
+    console.log(msg);
+    sub.unsubscribe(); // unsubscribe after 1 message
+});
