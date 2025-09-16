@@ -117,7 +117,7 @@ and the process ends without delay, as the connection closes correctly too.
 ```ts
 const ls = new PgListenerExt({pgp, db});
 
-const obs = ls.listenAndObserve(['channel_1', 'channel_2']);
+const obs = ls.listenAndObserve(['channel_1', 'channel_2'], {unlisten: true});
 
 const sub = obs.subscribe(msg => {
     console.log(msg);
