@@ -35,11 +35,11 @@ interface IListenObserveOptions {
      * If true, establishing connection and starting to listen
      * will be deferred until the first subscription.
      */
-    defer?: Boolean;
+    defer?: boolean;
     /**
      * If true, method `cancel` will execute `UNLISTEN` for all channels.
      */
-    unlisten?: Boolean;
+    unlisten?: boolean;
     /**
      * Callback for the resolved/connected state, with the `result` object.
      */
