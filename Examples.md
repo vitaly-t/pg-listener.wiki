@@ -37,15 +37,15 @@ interface IListenObserveOptions {
      */
     defer?: Boolean;
     /**
-     * If true, unlistens from all channels once fully unsubscribed.
+     * If true, method `cancel` will execute `UNLISTEN` for all channels.
      */
     unlisten?: Boolean;
     /**
-     * Callback for the `result` of the listening process.
+     * Callback for the resolved/connected state, with the `result` object.
      */
     onResult?: (result: IListenResult) => void;
     /**
-     * Callback for any error caused by the `cancel` method.
+     * Callback for any error encountered by the `cancel` method.
      */
     onCancelError?: (err: any) => void;
     /**
