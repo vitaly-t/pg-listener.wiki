@@ -136,7 +136,7 @@ const sub = obs.subscribe(msg => {
 // or, you can split it into one observable per channel instead:
 const [obs1, obs2] = channels.map(c => obs.pipe(filter(a => a.channel === c)));
 
-const sub1 = obs1.subscribe(msg => {/* channel_1 handler* /});
+const sub1 = obs1.subscribe(msg => {/* channel_1 handler */});
 const sub2 = obs2.subscribe(msg => {/* channel_2 handler */});
 // just make sure to unsubscribe from them all, or "cancel" won't be called automatically.
 ```
