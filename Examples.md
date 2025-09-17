@@ -63,7 +63,8 @@ interface IListenObserveOptions {
 }
 
 /**
- * Extends `PgListener` with a method for observing `LISTEN` notifications.
+ * Extends `PgListener` with a method for observing `LISTEN` notifications,
+ * and automatic `cancel` call when no more subscribers left.
  */
 class PgListenerExt extends PgListener {
 
@@ -71,6 +72,8 @@ class PgListenerExt extends PgListener {
      * Subscribes to the specified channels and returns an observable to listen to incoming notification messages.
      *
      * It also manages connection and disconnection events and provides optional hooks for handling those.
+     *
+     * The returned observable will automatically call `cancel` when no more subscribers left.
      *
      * @param {string[]} channels - An array of channel names to listen to.
      * @param {IListenObserveOptions} [options] - Configuration options.
