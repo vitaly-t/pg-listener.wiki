@@ -35,15 +35,19 @@ interface IListenObserveOptions {
      * If true, establishing connection and starting to listen
      * will be deferred until the first subscription.
      */
-    defer?: boolean;
+    defer?: Boolean;
     /**
      * If true, unlistens from all channels once fully unsubscribed.
      */
-    unlisten?: boolean;
+    unlisten?: Boolean;
     /**
      * Callback for the `result` of the listening process.
      */
     onResult?: (result: IListenResult) => void;
+    /**
+     * Callback for any error caused by the `cancel` method.
+     */
+    onCancelError?: (err: any) => void;
     /**
      * Callback for connection events, same as for `PgListener.listen()`.
      */
@@ -56,10 +60,6 @@ interface IListenObserveOptions {
      * Callback for failed reconnect events, same as for `PgListener.listen()`.
      */
     onFailedReconnect?: (err: any) => void;
-    /**
-     * Callback for any error caused by the `cancel` method.
-     */
-    onCancelError?: (err: any) => void;
 }
 
 /**
