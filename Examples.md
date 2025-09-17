@@ -23,7 +23,7 @@ that correctly handles all aspects of error-handling and un-subscribe logic, i.e
 when no more subscribers left.
 
 ```ts
-import {finalize, Observable, Subject} from 'rxjs';
+import {defer, finalize, Observable, Subject} from 'rxjs';
 import {IListenMessage, IListenResult, PgListener} from 'pg-listener';
 import {IConnected, ILostContext} from 'pg-promise';
 
