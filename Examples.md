@@ -29,6 +29,8 @@ import {IConnected, ILostContext} from 'pg-promise';
 
 /**
  * Options for listening and observing events, as used by `PgListenerExt.listenAndObserve()`.
+ *
+ * Based on RxJs v7.8.2
  */
 interface IListenObserveOptions {
     /**
