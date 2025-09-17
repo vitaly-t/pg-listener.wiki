@@ -124,18 +124,21 @@ and the process ends without delay, as the connection closes correctly too.
 ```ts
 const ls = new PgListenerExt({pgp, db});
 
-const obs = ls.listenAndObserve(['channel_1', 'channel_2'], {unlisten: true});
+const channels = ['channel_1', 'channel_2']; // channels to listen to
+
+const obs = ls.listenAndObserve(channels, {unlisten: true});
 
 const sub = obs.subscribe(msg => {
     console.log(msg);
     sub.unsubscribe(); // unsubscribe after 1 message
 });
 
-// or, you can always split it into one observable per channel:
-const sub1 = obs.pipe(filter(a => a.channel === 'channel_1')).subscribe(msg => {/*channel_1 handler*/});
-const sub2 = obs.pipe(filter(a => a.channel === 'channel_2')).subscribe(msg => {/*channel_2 handler*/});
-// just make sure to unsubscribe from them all, or "cancel" won't be called automatically.
+// or, you can split it into one observable per channel instead:
+const [obs1, obs2] = channels.map(c => obs.pipe(filter(a => a.channel === c)));
 
+const sub1 = obs1.subscribe(msg => {/* channel_1 handler* /});
+const sub2 = obs2.subscribe(msg => {/* channel_2 handler */});
+// just make sure to unsubscribe from them all, or "cancel" won't be called automatically.
 ```
 
 The example below will send a notification just as it is connected, receive it and unsubscribe at once:
