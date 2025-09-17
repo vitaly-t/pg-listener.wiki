@@ -32,7 +32,12 @@ import {IConnected, ILostContext} from 'pg-promise';
  */
 interface IListenObserveOptions {
     /**
-     * If true, unlistens from all channels once fully un-subscribed.
+     * If true, establishing connection and starting to listen
+     * will be deferred until the first subscription.
+     */
+    defer?: boolean;
+    /**
+     * If true, unlistens from all channels once fully unsubscribed.
      */
     unlisten?: boolean;
     /**
@@ -52,7 +57,7 @@ interface IListenObserveOptions {
      */
     onFailedReconnect?: (err: any) => void;
     /**
-     * Callback for any error caused by `cancel` method.
+     * Callback for any error caused by the `cancel` method.
      */
     onCancelError?: (err: any) => void;
 }
@@ -75,38 +80,40 @@ class PgListenerExt extends PgListener {
     listenAndObserve(channels: string[], options?: IListenObserveOptions): Observable<IListenMessage> {
         const s = new Subject<IListenMessage>();
         let result: IListenResult | undefined;
-        this.listen(channels, {
-            onMessage(msg) {
-                s.next(msg);
-            },
-            onConnected(con, count) {
-                options?.onConnected?.(con, count);
-            },
-            onDisconnected(err, ctx) {
-                options?.onDisconnected?.(err, ctx);
-            },
-            onFailedReconnect(err) {
-                options?.onFailedReconnect?.(err);
-                s.error(err);
-            }
-        })
-            .then(r => {
+        const start = () => {
+            this.listen(channels, {
+                onMessage(msg) {
+                    s.next(msg);
+                },
+                onConnected(con, count) {
+                    options?.onConnected?.(con, count);
+                },
+                onDisconnected(err, ctx) {
+                    options?.onDisconnected?.(err, ctx);
+                },
+                onFailedReconnect(err) {
+                    options?.onFailedReconnect?.(err);
+                    s.error(err);
+                }
+            }).then(r => {
                 options?.onResult?.(r);
                 result = r;
-            })
-            .catch(err => s.error(err));
-        return s.pipe(finalize(() => {
-            if (!s.observed) {
-                // zero-timeout is necessary when "unsubscribe" is called from inside "subscribe",
-                // or else the connection may close while a notification is still resolving,
-                // which will result in error: Querying against a released or lost connection.
-                setTimeout(() => {
-                    result?.cancel(!!options?.unlisten).catch(err => {
-                        options?.onCancelError?.(err);
+            }).catch(err => s.error(err));
+            return s.pipe(finalize(() => {
+                if (!s.observed) {
+                    // zero-timeout is necessary when "unsubscribe" is called from inside "subscribe",
+                    // or else the connection may close while a notification is still resolving,
+                    // which will result in error: Querying against a released or lost connection.
+                    setTimeout(() => {
+                        result?.cancel(!!options?.unlisten).catch(err => {
+                            options?.onCancelError?.(err);
+                        });
                     });
-                });
-            }
-        }));
+                }
+            }));
+        }
+        let deferredObs: Observable<IListenMessage> | undefined;
+        return options?.defer ? defer(() => deferredObs ??= start()) : start();
     }
 }
 ```
