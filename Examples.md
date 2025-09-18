@@ -16,10 +16,10 @@ await ls.listen(['channel_1', 'channel_2'], {
 
 ## RxJs Observables
 
-Below is a complete solution for handling `LISTEN` notifications with RxJs observables, based on RxJs v7.8.2
+This is an RxJs extension for the library, based on RxJs v7.8.2, to handle channel listening through observables.
 
-We add class `PgListenerExt` that extends the base `PgListener` with method `listenAndObserve`, to return an `Observable`
-that correctly handles all aspects of error-handling and un-subscribe logic, i.e. it will automatically call `cancel`
+Below, we add class `PgListenerExt` that extends the base `PgListener` with method `listenAndObserve`, to return an `Observable`
+that handles all aspects of error-handling and un-subscribe logic, i.e. it will automatically call `cancel`
 when no more subscribers left.
 
 ```ts
