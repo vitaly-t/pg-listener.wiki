@@ -18,7 +18,7 @@ await ls.listen(['channel_1', 'channel_2'], {
 
 This is an RxJs extension for the library, based on RxJs v7.8.2, to handle channel listening through observables.
 
-Below, we add class `PgListenerExt` that extends the base `PgListener` with method `listenAndObserve`, to return an `Observable`
+Below, we add class `PgListenerExt` that extends the base [PgListener] with method `listenAndObserve`, to return an `Observable`
 that handles all aspects of error-handling and un-subscribe logic, i.e. it will automatically call `cancel`
 when no more subscribers left.
 
@@ -171,3 +171,5 @@ RECEIVED: {
   processId: 13572
 }
 ```
+
+[PgListener]:https://vitaly-t.github.io/pg-listener/classes/PgListener.html
