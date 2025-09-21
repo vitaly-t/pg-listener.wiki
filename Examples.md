@@ -84,7 +84,7 @@ class PgListenerExt extends PgListener {
         const s = new Subject<IListenMessage>();
         let result: IListenResult | undefined;
         const start = () => {
-            this. Listen(channels, {
+            this.listen(channels, {
                 onMessage(msg) {
                     s.next(msg);
                 },
