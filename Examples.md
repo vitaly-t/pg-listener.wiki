@@ -71,12 +71,12 @@ class PgListenerExt extends PgListener {
     /**
      * Subscribes to the specified channels and returns an observable to listen to incoming notification messages.
      *
-     * It also manages connection and disconnection events and provides optional hooks for handling those.
+     * It also extends event options and properties of method `listen` in the base class.
      *
      * The returned observable will automatically call `cancel` when no more subscribers left.
      *
      * @param {string[]} channels - An array of channel names to listen to.
-     * @param {IListenObserveOptions} [options] - Configuration options.
+     * @param {IListenObserveOptions} [options] - Configuration + event-handling options.
      *
      * @return {Observable<IListenMessage>} An observable that emits messages from the subscribed channels.
      */
@@ -84,7 +84,7 @@ class PgListenerExt extends PgListener {
         const s = new Subject<IListenMessage>();
         let result: IListenResult | undefined;
         const start = () => {
-            this.listen(channels, {
+            this. Listen(channels, {
                 onMessage(msg) {
                     s.next(msg);
                 },
