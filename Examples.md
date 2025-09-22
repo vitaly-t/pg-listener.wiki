@@ -99,8 +99,13 @@ class PgListenerExt extends PgListener {
                     s.error(err);
                 }
             }).then(r => {
-                options?.onResult?.(r);
                 result = r;
+                const c = r.cancel;
+                r.cancel = (unlisten?: boolean) => {
+                    s.complete();
+                    return c(unlisten);
+                }
+                options?.onResult?.(r);
             }).catch(err => s.error(err));
             return s.pipe(finalize(() => {
                 if (!s.observed) {
