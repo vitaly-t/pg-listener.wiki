@@ -1,6 +1,6 @@
 ## Simple Example
 
-Below is the most simplistic example of using the library:
+Below is the most basic example of using the library:
 
 ```ts
 import {PgListener} from 'pg-listener';
