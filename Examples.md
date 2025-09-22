@@ -1,4 +1,4 @@
-## Simple Example
+## Basic Example
 
 Below is the most basic example of using the library:
 
