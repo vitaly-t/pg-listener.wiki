@@ -1,4 +1,4 @@
-Below is a complete performance test for looping `LISTEN` -> `NOTIFY` for 1 second.
+Below is a complete performance test for looping `NOTIFY` -> `LISTEN` for 1 second.
 
 ```ts
 import pgPromise from 'pg-promise';
