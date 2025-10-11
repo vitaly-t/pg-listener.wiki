@@ -31,7 +31,8 @@ const allCounts: number[] = [];
         count = 0;
         stop = false;
         while (!stop) {
-            await r.notify(['channel_1'], 'hello');
+            const payload = '** With a payload of 50 letters being passed in **';
+            await r.notify(['channel_1'], payload);
         }
         allCounts.push(count);
     }
@@ -50,13 +51,11 @@ setInterval(() => {
 
 **Results:**
 
-| PostgreSQL | Average Result |
-|:----:|:----:|
-| v12 | ~14,000 |
-| v16 | ~14,000 | 
-| v18 | ~14,700 |
-
-In all, we see that PostgreSQL can loop `NOTIFY` -> `LISTEN` events approximately 14,000 per second, with only 5% improvement in v18.
+| PostgreSQL | Average, with 50-letter payload | Average, without payload |
+|:----:|:----:|:----:|
+| v12 | ~13,400 | ~14,000
+| v16 | ~13,300 | ~14,000
+| v18 | ~14,000 | ~14,700
 
 **Test Environment:**
 
