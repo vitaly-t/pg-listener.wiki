@@ -52,3 +52,8 @@ setInterval(() => {
 
 Results:
 
+| PostgreSQL | Result |
+| ---- | ---- |----------|
+| v12 | xxx |
+| v16 | xxx |
+| v18 | xxx |
