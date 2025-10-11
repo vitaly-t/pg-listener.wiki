@@ -53,7 +53,7 @@ setInterval(() => {
 **Results:**
 
 | PostgreSQL | Average Result |
-| ---- | ---- |
+|:----:|:----:|
 | v12 | ~14,000 |
 | v16 | ~14,000 | 
 | v18 | ~14,700 |
