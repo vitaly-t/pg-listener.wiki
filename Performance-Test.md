@@ -1,0 +1,47 @@
+## Complete Performance Test
+
+```ts
+import pgPromise from 'pg-promise';
+import {PgListener} from 'pg-listener';
+
+const pgp = pgPromise();
+
+const db = pgp({
+    user: 'db-user',
+    database: 'db-name',
+    // etc.
+});
+
+const ls = new PgListener({pgp, db});
+
+const totalTests = 10;
+let stop = false;
+const allCounts: number[] = [];
+
+(async function test() {
+    let count = 0;
+    const r = await ls.listen(['channel_1'], {
+        onMessage(msg) {
+            count++;
+        }
+    });
+    for (let i = 0; i < totalTests; i++) {
+        count = 0;
+        stop = false;
+        while (!stop) {
+            await r.notify(['channel_1'], 'hello');
+        }
+        allCounts.push(count);
+    }
+    await r.cancel();
+})();
+
+setInterval(() => {
+    stop = true;
+    if (!ls.connections.length) {
+        const avg = allCounts.reduce((a, b) => a + b, 0) / totalTests;
+        console.log('Average:', avg);
+        process.exit(0);
+    }
+}, 1000);
+```
