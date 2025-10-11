@@ -1,5 +1,9 @@
 ## Complete Performance Test
 
+Below is a complete performance test for looping `LISTEN` -> `NOTIFY` for 1 second.
+
+It measures performance of events for the database server, and has no relevance to performance of `pg-listener` or `NodeJS`.
+
 ```ts
 import pgPromise from 'pg-promise';
 import {PgListener} from 'pg-listener';
@@ -45,3 +49,6 @@ setInterval(() => {
     }
 }, 1000);
 ```
+
+Results:
+
