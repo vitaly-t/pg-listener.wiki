@@ -49,7 +49,7 @@ setInterval(() => {
 
 **Results:**
 
-| PostgreSQL | Without Payload | With 50-letter payload | With 500-letter payload |
+| PostgreSQL | Without Payload | With a 50-letter payload | With a 500-letter payload |
 |:----:|:----:|:----:|:----:|
 | v12 | ~14,000 | ~13,400 | ~7,400 - 10,200|
 | v16 | ~14,000 | ~13,300 | ~7,000 - 9,500|
