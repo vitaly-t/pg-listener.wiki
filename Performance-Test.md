@@ -32,7 +32,9 @@ const allCounts: number[] = [];
             const payload = '** With a payload of 50 letters being passed in **';
             await r.notify(['channel_1'], payload);
         }
-        allCounts.push(count);
+        if (i) {
+            allCounts.push(count); // we skip the first one
+        }
     }
     await r.cancel();
 })();
