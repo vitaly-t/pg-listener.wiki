@@ -64,3 +64,4 @@ Tested under:
 
 * NodeJS v24.10.0
 * Windows 11 Pro
+* PostgreSQL versions: 12, 16 and 18
