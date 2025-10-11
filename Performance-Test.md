@@ -52,8 +52,15 @@ setInterval(() => {
 
 **Results:**
 
-| PostgreSQL | Result |
+| PostgreSQL | Average Result |
 | ---- | ---- |
-| v12 | xxx |
-| v16 | xxx |
-| v18 | xxx |
+| v12 | ~14,000 |
+| v16 | ~14,000 | 
+| v18 | ~14,700 |
+
+In all, we see that PostgreSQL can loop `NOTIFY` -> `LISTEN` events approximately 14,000 per second, with only 5% improvement in v18.
+
+Tested under:
+
+* NodeJS v24.10.0
+* Windows 11 Pro
