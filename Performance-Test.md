@@ -55,7 +55,7 @@ setInterval(() => {
 | v16 | ~14,000 | ~13,300 | ~7,000 - 9,500|
 | v18 | ~14,700 | ~14,000 | ~6,500 - 10,500 |
 
-i.e. ince we start using a bigger payload, significant performance fluctuations start to show.
+i.e. once we start using a bigger payload, significant performance fluctuations start to show.
 
 **Test Environment:**
 
