@@ -40,7 +40,7 @@ const allCounts: number[] = [];
 setInterval(() => {
     stop = true;
     if (!ls.connections.length) {
-        const avg = allCounts.reduce((a, b) => a + b, 0) / totalTests;
+        const avg = allCounts.reduce((a, b) => a + b, 0) / allCounts.length;
         console.log('Average:', avg);
         process.exit(0);
     }
