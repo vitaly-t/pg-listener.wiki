@@ -64,5 +64,4 @@ In all, we see that PostgreSQL can loop `NOTIFY` -> `LISTEN` events approximatel
 * Windows 11 Pro
 * PostgreSQL versions: 12, 16 and 18
 * `pg-listener` v1.0.0
-* `pg-promise` v12.1.0
-
+* `pg-promise` v12.2.0
