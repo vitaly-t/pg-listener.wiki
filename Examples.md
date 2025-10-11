@@ -18,7 +18,7 @@ await ls.listen(['channel_1', 'channel_2'], {
 
 This is an [RxJs] extension for the library, based on [RxJs] v7.8.2, to handle channel listening through observables.
 
-> See also: [pg-rx-listen] - a later take at an alternative as a pure RxJs solution. Note that at the time of writing, it is not as reliable as `pg-listener` here, which has been battle-tested, along with the `RxJs` extension below.
+> See also: [pg-rx-listen] - a later alternative as a pure RxJs solution. Note that at the time of writing, it is not as reliable as `pg-listener` here, which has been battle-tested, along with the `RxJs` extension here.
 
 Below, we add class `PgListenerExt` that extends the base [PgListener] with method `listenAndObserve`, to return an `Observable`
 that handles all aspects of error-handling and un-subscribe logic, i.e. it will automatically call `cancel`
