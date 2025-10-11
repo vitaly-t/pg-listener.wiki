@@ -49,11 +49,13 @@ setInterval(() => {
 
 **Results:**
 
-| PostgreSQL | Average, with 50-letter payload | Average, without payload |
-|:----:|:----:|:----:|
-| v12 | ~13,400 | ~14,000
-| v16 | ~13,300 | ~14,000
-| v18 | ~14,000 | ~14,700
+| PostgreSQL | Without Payload | With 50-letter payload | With 500-letter payload |
+|:----:|:----:|:----:|:----:|
+| v12 | ~14,000 | ~13,400 | ~7,400 - 10,200|
+| v16 | ~14,000 | ~13,300 | ~7,000 - 9,500|
+| v18 | ~14,700 | ~14,000 | ~6,500 - 10,500 |
+
+Once we start using a lengthy payload, significant performance fluctuations start to show.
 
 **Test Environment:**
 
