@@ -16,7 +16,7 @@ const db = pgp({
 
 const ls = new PgListener({pgp, db});
 
-const totalTests = 10;
+const totalTests = 10; // number of attempts
 let stop = false;
 const allCounts: number[] = [];
 
