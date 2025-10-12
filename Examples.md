@@ -16,7 +16,18 @@ await ls.listen(['channel_1', 'channel_2'], {
 
 ## RxJs Observables
 
-**UPDATE:** This was written before the library was extended with [createIterable], which you can use to create an iterable, and pass it into any consumer, like [RxJs], so the extension like below is not as necessary anymore.
+**UPDATE:** This was written before the library was extended with [createIterable], which you can now use instead, to create an iterable, and pass it into any consumer, like [RxJs], so the extension like below is not as necessary anymore:
+
+```ts
+import {from} from 'rxjs';
+
+const r = await ls.listen(['channel_1', 'channel_2']);
+
+from(r.createIterable())
+    .subscribe(msg => {
+        console.log(msg);
+    });
+```
 
 This is an [RxJs] extension for the library, based on [RxJs] v7.8.2, to handle channel listening through observables.
 
