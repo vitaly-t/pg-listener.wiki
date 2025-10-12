@@ -16,6 +16,8 @@ await ls.listen(['channel_1', 'channel_2'], {
 
 ## RxJs Observables
 
+**UPDATE:** This was written before the library was extended with [createIterable], which you can use to create an iterable, and pass it into any consumer, like [RxJs], so the extension like below is not as necessary anymore.
+
 This is an [RxJs] extension for the library, based on [RxJs] v7.8.2, to handle channel listening through observables.
 
 > See also: [pg-rx-listen] - a later alternative as a pure RxJs solution. Note that at the time of writing, it is not as reliable as `pg-listener` here, which has been battle-tested, along with the `RxJs` extension here.
@@ -182,3 +184,4 @@ RECEIVED: {
 [PgListener]:https://vitaly-t.github.io/pg-listener/classes/PgListener.html
 [RxJs]:https://github.com/ReactiveX/rxjs
 [pg-rx-listen]:https://github.com/vitaly-t/pg-rx-listen
+[createIterable]:https://vitaly-t.github.io/pg-listener/interfaces/IListenResult.html#createiterable
